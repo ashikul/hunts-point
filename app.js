@@ -19,14 +19,15 @@ server.get('/', restify.serveStatic({
     default: 'index.html'
 }));
 
-// Create chat bot
+// The public site does not require bot credentials.
+if (process.env.MICROSOFT_APP_ID && process.env.MICROSOFT_APP_PASSWORD) {
+  configureBot();
+}
+
+function configureBot() {
 var connector = new builder.ChatConnector({
-    // appId: process.env.MICROSOFT_APP_ID,
-    // appPassword: process.env.MICROSOFT_APP_PASSWORD
-    appId: 'e889783f-686c-423d-830f-023130abca47',
-    appPassword: 'LpzNuMvpV0oUVqns0x2VVZQ'
-    // appId: '',
-    // appPassword: ''
+    appId: process.env.MICROSOFT_APP_ID,
+    appPassword: process.env.MICROSOFT_APP_PASSWORD
 });
 var bot = new builder.UniversalBot(connector);
 server.post('/api/messages', connector.listen());
@@ -376,3 +377,4 @@ bot.dialog('/receipt', [
 //         session.endDialog("The weather in %s is 71 degrees and raining.", args.data);
 //     }
 // ]);
+}
