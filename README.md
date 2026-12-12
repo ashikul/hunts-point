@@ -43,3 +43,7 @@ https://www.luis.ai
 ## Credentials
 
 Do not commit bot passwords, channel secrets, or Slack app secrets. Configure them through the deployment environment or the relevant service's secret store.
+
+The legacy browser chat embeds are disabled. To run the server-side bot, set `MICROSOFT_APP_ID` and `MICROSOFT_APP_PASSWORD` in the deployment environment. Without both, only the site is served. Never put a channel secret in browser HTML.
+
+The legacy interactive map no longer loads a checked-in Google Maps key. The report page links to the public map instead.

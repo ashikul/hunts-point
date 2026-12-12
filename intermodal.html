@@ -53,6 +53,7 @@
   $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
   	var target = $(e.target).attr("href") // activated tab
   	var map_id = $(target).find(".map_id").text();
+		if (!window.google || !window.google.maps || !window.fenway) return;
 		if (target == '#existing-building' | target == '#location') {
 			drawPano(fenway.lat, fenway.lng);
 		}else{
@@ -65,8 +66,6 @@
 
 </script>
 
-<!--script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCXowf7SzD7pOCxVAedY1RKIpmI--!--XV7q4&callback=initMap" async defer></script-->
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCXowf7SzD7pOCxVAedY1RKIpmI--XV7q4&callback=initMap&libraries=geometry,places"></script>
 
 
 <!-- Pre Reoport Load Styleblock  -->
@@ -112,8 +111,7 @@
 </script>
 
 
-<iframe src='https://webchat.botframework.com/embed/HuntsPoint?s=7V6le79QaVA.cwA.nJ8.uY25t5FYpdp8RMCjITzbLFjQZ5JlSkWmAgl5cmyrus4'
-        style="height: 502px; max-height: 502px; margin-left: 450px;"></iframe>
+<p>The legacy chat and map demos have been disabled. <a href="https://www.google.com/maps/search/?api=1&amp;query=Hunts+Point%2C+Bronx%2C+NY">View Hunts Point on Google Maps</a>.</p>
 </body>
 </html>
 
